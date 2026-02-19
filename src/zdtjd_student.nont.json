@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP Object Node Type ZDTJD_STUDENT",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZDTJD_STUDENT",
+  "sapObjectType": "ZDTJD_STUDENT",
+  "rootNode": true
+}

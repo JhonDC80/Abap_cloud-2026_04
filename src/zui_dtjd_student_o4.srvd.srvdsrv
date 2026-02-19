@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_DTJD_STUDENT'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_DTJD_STUDENT'
+  }
+}
+define service ZUI_DTJD_STUDENT_O4 provider contracts odata_v4_ui {
+  expose ZC_DTJD_STUDENT;
+}

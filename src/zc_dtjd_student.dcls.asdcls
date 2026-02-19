@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_DTJD_STUDENT'
+@MappingRole: true
+define role ZC_DTJD_STUDENT {
+  grant select on ZC_DTJD_STUDENT
+  where INHERITING CONDITIONS FROM ENTITY ZR_DTJD_STUDENT REPLACING { ROOT WITH _BaseEntity };
+}

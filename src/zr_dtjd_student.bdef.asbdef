@@ -1,0 +1,54 @@
+managed implementation in class ZBP_R_DTJD_STUDENT unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_DTJD_STUDENT alias ZrDtjdStudent
+persistent table zdt_jd_student
+extensible
+draft table zdtjd_student_d
+etag master LastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( mandatory : create )
+  StudentID;
+
+  field ( readonly )
+  LocalCreateBy,
+  LocalCreateAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( readonly : update )
+  StudentID;
+
+
+  create;
+  update;
+  delete;
+
+  action uploadFromText parameter ZI_STUDENT_2 result [1] $self;
+  validation validateMandatory on save { field StudentID, FirstName, LastName, Course, Email; }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zdt_jd_student corresponding extensible
+    {
+      StudentID          = student_id;
+      FirstName          = first_name;
+      LastName           = last_name;
+      Course             = course;
+      Email              = email;
+      LocalCreateBy      = local_create_by;
+      LocalCreateAt      = local_create_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
